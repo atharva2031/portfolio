@@ -1,122 +1,40 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useMemo, useState } from 'react'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+const profile = { name: 'Atharva Vivek Dabeer', email: '', github: '', linkedin: '' }
+const skills = [
+  ['Languages', 'Java · TypeScript · JavaScript · Python · C++ · Dart · SQL'],
+  ['Frontend', 'React · TypeScript · HTML5 · CSS3'],
+  ['Backend', 'Spring Boot · Spring Data JPA · REST APIs · Hibernate · gRPC'],
+  ['Data & caching', 'PostgreSQL · MySQL · Firebase · Redis · Caffeine'],
+  ['Cloud & AI', 'Microsoft Azure · Machine Learning · Generative AI · Agentic AI'],
+  ['Testing & tools', 'Git · GitHub · Maven · Postman · JUnit 5 · Mockito · Linux'],
+]
+const projects: { title: string; category: string; description: string; stack: string[]; github?: string; demo?: string }[] = []
+const text = {
+  en: { nav: ['About', 'Experience', 'Skills', 'Projects', 'Education', 'Contact'], role: 'M.Sc. Computer Science · Full-Stack Software Engineer', intro: 'I build reliable software and explore the systems behind it.', summary: 'From enterprise backend services to thoughtful frontend experiences, I care about making software clear, maintainable, and ready to scale.', work: 'Explore my work', resume: 'View resume', open: 'Open to Werkstudent opportunities', about: 'Engineering with a systems perspective', aboutText: 'After building enterprise applications at Persistent Systems, I moved to Stuttgart to deepen my understanding of software architecture, distributed systems, and cloud computing. I enjoy working across the stack and turning complex requirements into dependable software.', experience: 'Experience', skills: 'Technical skills', projects: 'Selected projects', projectText: 'A project space for work in progress.', education: 'Education', contact: 'Let’s build something meaningful.', contactText: 'Based in Stuttgart, Germany. Get in touch to discuss software engineering opportunities and ideas.', university: 'M.Sc. Computer Science', bachelor: 'B.Tech Computer Engineering', location: 'Stuttgart, Germany', view: 'View CV', download: 'Download CV', noResume: 'Resume PDF not added yet. Add Atharva_Dabeer_CV.pdf to public/resume.', all: 'All', source: 'Source code', demo: 'Live demo', footer: 'Designed and built with care.' },
+  de: { nav: ['Über mich', 'Berufserfahrung', 'Kenntnisse', 'Projekte', 'Ausbildung', 'Kontakt'], role: 'M.Sc. Informatik · Full-Stack Software Engineer', intro: 'Ich entwickle zuverlässige Software und beschäftige mich mit den Systemen dahinter.', summary: 'Von Enterprise-Backend-Services bis zu durchdachten Frontend-Erlebnissen: Mir ist wichtig, Software verständlich, wartbar und skalierbar zu gestalten.', work: 'Projekte ansehen', resume: 'Lebenslauf ansehen', open: 'Offen für Werkstudententätigkeiten', about: 'Softwareentwicklung mit Systemblick', aboutText: 'Nach meiner Arbeit an Enterprise-Anwendungen bei Persistent Systems bin ich nach Stuttgart gezogen, um mein Wissen über Softwarearchitektur, verteilte Systeme und Cloud Computing zu vertiefen. Ich arbeite gerne über den gesamten Stack hinweg und mache aus komplexen Anforderungen zuverlässige Software.', experience: 'Berufserfahrung', skills: 'Technische Kenntnisse', projects: 'Ausgewählte Projekte', projectText: 'Hier erscheinen künftig eigene Projekte.', education: 'Ausbildung', contact: 'Lass uns etwas Sinnvolles entwickeln.', contactText: 'Ich lebe in Stuttgart. Ich freue mich über den Austausch zu Softwareentwicklung und gemeinsamen Ideen.', university: 'M.Sc. Informatik', bachelor: 'B.Tech Computer Engineering', location: 'Stuttgart, Deutschland', view: 'Lebenslauf ansehen', download: 'Lebenslauf herunterladen', noResume: 'Die PDF-Datei fehlt noch. Lege Atharva_Dabeer_CV.pdf unter public/resume ab.', all: 'Alle', source: 'Quellcode', demo: 'Live-Demo', footer: 'Mit Sorgfalt gestaltet und entwickelt.' },
 }
-
+function App() {
+  const [lang, setLang] = useState<'en' | 'de'>(() => localStorage.getItem('language') === 'de' ? 'de' : 'en')
+  const [dark, setDark] = useState(() => localStorage.getItem('theme') !== 'light')
+  const [filter, setFilter] = useState('')
+  const [menu, setMenu] = useState(false)
+  const t = text[lang]
+  const categories = useMemo(() => [...new Set(projects.map(p => p.category))], [])
+  const filtered = projects.filter(p => !filter || p.category === filter || p.stack.includes(filter))
+  const setLanguage = (value: 'en' | 'de') => { setLang(value); localStorage.setItem('language', value); document.documentElement.lang = value }
+  const setTheme = () => { const next = !dark; setDark(next); localStorage.setItem('theme', next ? 'dark' : 'light') }
+  return <div className={dark ? 'site dark' : 'site light'}>
+    <header className="nav"><a className="brand" href="#home" aria-label="Atharva Dabeer home">AD<span>.</span></a><button className="menu-toggle" onClick={() => setMenu(!menu)} aria-label="Toggle navigation">☰</button><nav className={menu ? 'nav-links show' : 'nav-links'}>{t.nav.map((label, i) => <a key={label} href={`#${['about','experience','skills','projects','education','contact'][i]}`} onClick={() => setMenu(false)}>{label}</a>)}</nav><div className="nav-actions"><button className="text-button" onClick={() => setLanguage(lang === 'en' ? 'de' : 'en')} aria-label="Switch language">{lang.toUpperCase()}</button><button className="text-button" onClick={setTheme} aria-label="Toggle color theme">{dark ? '☼' : '☾'}</button><a className="small-button" href="/resume/Atharva_Dabeer_CV.pdf" download>{t.download}</a></div></header>
+    <main id="home"><section className="hero wrap"><div className="hero-copy"><p className="eyebrow"><span className="status-dot"/> {t.open}</p><p className="hello">Hello, I’m</p><h1>{profile.name}<span>.</span></h1><h2>{t.role}</h2><p className="lead">{t.intro}</p><p className="summary">{t.summary}</p><div className="cta"><a className="button primary" href="#projects">{t.work} <span>↗</span></a><a className="button" href="/resume/Atharva_Dabeer_CV.pdf" target="_blank">{t.resume} ↗</a></div><div className="hero-meta"><span>⌖ {t.location}</span><span>◈ University of Stuttgart</span><span>↗ Persistent Systems</span></div></div><aside className="hero-card"><div className="orb">AD</div><div className="card-label">ENGINEERING FOCUS</div><div className="focus">Architecture<br/>Distributed systems<br/>Cloud & AI</div><div className="card-bottom"><span>Currently learning</span><b>Computer Science · Stuttgart</b></div></aside></section>
+    <section className="section wrap" id="about"><div className="section-head"><p className="eyebrow">01 / PROFILE</p><h2>{t.about}</h2></div><div className="about-grid"><p className="about-copy">{t.aboutText}</p><div className="fact"><span>01</span><b>Backend to frontend</b><p>Enterprise applications, APIs, interactive interfaces</p></div><div className="fact"><span>02</span><b>Reliable by design</b><p>Maintainability, performance, thoughtful architecture</p></div></div></section>
+    <section className="section wrap" id="experience"><div className="section-head"><p className="eyebrow">02 / CAREER</p><h2>{t.experience}</h2></div><div className="timeline"><article className="job"><div className="job-date">Professional experience</div><div><h3>Software Engineer <span>· Persistent Systems</span></h3><p className="job-sub">Software Engineering Trainee → Software Engineer</p><ul><li>Built Java and Spring Boot backend applications with REST APIs and Spring Data JPA; optimized queries, debugged and refactored enterprise services.</li><li>Benchmarked Kryo, Gson, Jackson and Protocol Buffers; worked with Redis, Caffeine and gRPC.</li><li>Contributed React and TypeScript components and visualization features; resolved 70+ QA defects and supported 100+ regression and end-to-end test cases.</li><li>Collaborated with QA engineers and business analysts in Agile teams.</li></ul><div className="tags">Java <i/> Spring Boot <i/> React <i/> TypeScript <i/> Redis</div></div></article><article className="job"><div className="job-date">Internship</div><div><h3>Intern Software Engineer <span>· Prismatic Softwares</span></h3><p>Developed mobile application features using Flutter, Firebase, REST APIs and Git, following Clean Architecture principles.</p><div className="tags">Flutter <i/> Firebase <i/> REST APIs</div></div></article></div></section>
+    <section className="section wrap" id="skills"><div className="section-head"><p className="eyebrow">03 / TOOLKIT</p><h2>{t.skills}</h2></div><div className="skill-grid">{skills.map(([name, list], i) => <article className="skill" key={name}><span className="skill-num">0{i+1}</span><h3>{name}</h3><p>{list}</p></article>)}</div></section>
+    <section className="section wrap" id="projects"><div className="section-head"><p className="eyebrow">04 / SELECTED WORK</p><h2>{t.projects}</h2><p>{t.projectText}</p></div><div className="filters"><button className={!filter ? 'active' : ''} onClick={() => setFilter('')}>{t.all}</button>{categories.map(c => <button className={filter === c ? 'active' : ''} key={c} onClick={() => setFilter(c)}>{c}</button>)}</div>{filtered.length ? <div className="project-grid">{filtered.map(p => <article className="project" key={p.title}><div className="project-art">&lt;/&gt;</div><p className="eyebrow">{p.category}</p><h3>{p.title}</h3><p>{p.description}</p><div className="tags">{p.stack.join(' · ')}</div><div className="project-links">{p.github && <a href={p.github}>{t.source} ↗</a>}{p.demo && <a href={p.demo}>{t.demo} ↗</a>}</div></article>)}</div> : <div className="empty-project"><span>✳</span><h3>Projects in progress</h3><p>{t.projectText} Add entries in <code>src/config.ts</code> when ready.</p></div>}</section>
+    <section className="section wrap" id="education"><div className="section-head"><p className="eyebrow">05 / LEARNING</p><h2>{t.education}</h2></div><div className="education-grid"><article><span className="edu-mark">01</span><div><h3>{t.university}</h3><p>University of Stuttgart · Germany</p><small>Software Architecture · Distributed Systems · Cloud Computing · Autonomous Systems · AI</small></div></article><article><span className="edu-mark">02</span><div><h3>{t.bachelor}</h3><p>Vishwakarma Institute of Information Technology · Pune, India</p><small>GPA 9.38 / 10 · Graduated July 2024</small></div></article></div><div className="certs"><span>Microsoft Azure Fundamentals (AZ-900)</span><span>Microsoft Azure AI Fundamentals (AI-900)</span><span>PDEA Java Full Stack Competency Level 1</span></div></section>
+    <section className="contact wrap" id="contact"><p className="eyebrow">06 / CONTACT</p><h2>{t.contact}</h2><p>{t.contactText}</p><div className="contact-row">{profile.email ? <a className="button primary" href={`mailto:${profile.email}`}>{profile.email} ↗</a> : <span className="button disabled">Email configuration needed</span>}<span>⌖ {t.location}</span></div></section></main>
+    <footer className="footer wrap"><a className="brand" href="#home">AD<span>.</span></a><p>© {new Date().getFullYear()} {profile.name}. {t.footer}</p><div><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="#home">↑ Top</a></div></footer>
+  </div>
+}
 export default App
